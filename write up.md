@@ -125,7 +125,7 @@ TLS là gì:
 
 - **TLS (Thread-local storage):** kỹ thuật cho phép mỗi `thread` có bản sao riêng của một biến, nên các `thread` đọc/ghi độc lập mà không ảnh hưởng lẫn nhau.
 - **TLS callback:** hàm được gọi khi `thread` bắt đầu hoặc kết thúc, dùng để khởi tạo biến local cho `thread` đó.
-- Debugger thông thường hay bắt đầu ở `entry point` hoặc `main`. **TLS callback** được thực thi trước **entry point** của chương trình, điều này có nghĩa là **nó có thể chạy trước khi debugger can thiệp** theo mặc định.
+- Debugger thông thường hay bắt đầu ở `entry point` hoặc `main`. **TLS callback** được thực thi trước **entry point** của chương trình, điều này có nghĩa là **nó có thể chạy trước khi debugger can thiệp** theo mặc định nếu không đặt breakpoint hoặc không bật tùy chọn bắt TLS, lúc đó debugger sẽ bỏ qua TLS callback và code ở đó thì đã chạy xong.
 
 Cụ thể trong bài này, **`TLS Callback`** sẽ kiểm tra xem chương trình có đang được debug hay không, nếu có sẽ in ra `"Phat hien hacker roi nha!"` và `exit`, muốn patch thì khá đơn giản, ta chỉ cần `NOP` nó hoặc đặt breakpoint xong `Set IP` qua chỗ khác.
 
